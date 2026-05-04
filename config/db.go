@@ -15,7 +15,7 @@ func ConnectDB() {
 	port     := 5432
 	user     := "postgres"
 	password := "postgres"
-	dbname   := "GESTOCK_API"
+	dbname   := "API_GESTOCK"
 	schema   := "inventario"
 
 	psqlInfo := fmt.Sprintf(
