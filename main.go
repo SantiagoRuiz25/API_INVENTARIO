@@ -21,7 +21,8 @@ func main() {
 	routes.RegisterProductoRoutes(r)
 	routes.RegisterStockRoutes(r)
 	routes.RegisterMovimientoRoutes(r)
-	routes.RegisterOrdenRoutes(r)
+	routes.RegisterDetalleOrden(r)
+	routes.RegisterCompraRoutes(r)
 
 	log.Println("Servidor iniciado en http://localhost:8083")
 	http.ListenAndServe(":8083", r)

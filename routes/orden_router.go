@@ -6,16 +6,22 @@ import (
 	"github.com/gorilla/mux"
 )
 
-func RegisterOrdenRoutes(r *mux.Router) {
-	// Órdenes de compra
-	r.HandleFunc("/ordenes", controllers.GetAllOrdenes).Methods("GET")
-	r.HandleFunc("/ordenes/{id}", controllers.GetOrdenByID).Methods("GET")
-	r.HandleFunc("/ordenes", controllers.CreateOrden).Methods("POST")
-	r.HandleFunc("/ordenes/{id}/estado", controllers.UpdateEstadoOrden).Methods("PUT")
-	r.HandleFunc("/ordenes/{id}", controllers.DeleteOrden).Methods("DELETE")
+// RegisterOrdenCompraRoutes maneja las rutas de la cabecera de la orden
 
-	// Detalles de orden
+func RegisterDetalleOrden(r *mux.Router) {
+    // Ruta para ver qué productos tiene una orden (GET /ordenes/1/detalles)
+    r.HandleFunc("/ordenes/{id_orden}/detalles", controllers.GetDetallesByOrden).Methods("GET")
+    
+    // Ruta para agregar un producto (POST /detalles)
+    r.HandleFunc("/detalles", controllers.CreateDetalle).Methods("POST")
+}
+
+// RegisterDetalleOrdenRoutes maneja las rutas de los productos dentro de las órdenes
+func RegisterDetalleOrdenRoutes(r *mux.Router) {
+	// Obtener detalles de una orden específica
 	r.HandleFunc("/ordenes/{id_orden}/detalles", controllers.GetDetallesByOrden).Methods("GET")
-	r.HandleFunc("/ordenes/detalles", controllers.CreateDetalle).Methods("POST")
-	r.HandleFunc("/ordenes/detalles/{id}", controllers.DeleteDetalle).Methods("DELETE")
+	
+	// Acciones directas sobre los detalles
+	r.HandleFunc("/detalles", controllers.CreateDetalle).Methods("POST")
+	r.HandleFunc("/detalles/{id}", controllers.DeleteDetalle).Methods("DELETE")
 }
